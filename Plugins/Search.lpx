@@ -1,0 +1,43 @@
+#!name=Safari 快捷搜索与 Google 跳转
+#!desc=沿用墨鱼 Q-Search 的 16 个常用关键字。Safari 搜索引擎选择 DuckDuckGo，例如 gh loon 或 loon gh。
+#!homepage=https://github.com/ShuMazaizai/Loon/tree/loon
+#!date=2027-01-02
+#!tag=个人配置
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/www\.google\.cn(\/.*)$/i as google then redirect(302, "https://www.google.com${google.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=gh(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://github.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)gh(?:&|$)/i as jump then redirect(302, "https://github.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=yt(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://www.youtube.com/results?search_query=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)yt(?:&|$)/i as jump then redirect(302, "https://www.youtube.com/results?search_query=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=bli(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://m.bilibili.com/search?keyword=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)bli(?:&|$)/i as jump then redirect(302, "https://m.bilibili.com/search?keyword=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=db(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://m.douban.com/search?query=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)db(?:&|$)/i as jump then redirect(302, "https://m.douban.com/search?query=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=bd(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://www.baidu.com/s?wd=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)bd(?:&|$)/i as jump then redirect(302, "https://www.baidu.com/s?wd=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=zh(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://www.zhihu.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)zh(?:&|$)/i as jump then redirect(302, "https://www.zhihu.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=yd(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://dict.youdao.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)yd(?:&|$)/i as jump then redirect(302, "https://dict.youdao.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=zdm(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://search.m.smzdm.com/?v=b&s=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)zdm(?:&|$)/i as jump then redirect(302, "https://search.m.smzdm.com/?v=b&s=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=wb(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://s.weibo.com/weibo/${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)wb(?:&|$)/i as jump then redirect(302, "https://s.weibo.com/weibo/${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=wk(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://zh.wikipedia.org/wiki/${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)wk(?:&|$)/i as jump then redirect(302, "https://zh.wikipedia.org/wiki/${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=tw(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://x.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)tw(?:&|$)/i as jump then redirect(302, "https://x.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=tb(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://s.taobao.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)tb(?:&|$)/i as jump then redirect(302, "https://s.taobao.com/search?q=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=jd(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://search.jd.com/Search?keyword=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)jd(?:&|$)/i as jump then redirect(302, "https://search.jd.com/Search?keyword=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=trc(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://translate.google.com/?sl=auto&tl=zh-CN&text=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)trc(?:&|$)/i as jump then redirect(302, "https://translate.google.com/?sl=auto&tl=zh-CN&text=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=tre(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://translate.google.com/?sl=auto&tl=en&text=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)tre(?:&|$)/i as jump then redirect(302, "https://translate.google.com/?sl=auto&tl=en&text=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=trj(?:\+|%20)([^&]+)(?:&|$)/i as jump then redirect(302, "https://translate.google.com/?sl=auto&tl=ja&text=${jump.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&]+&)*q=([^&]+?)(?:\+|%20)trj(?:&|$)/i as jump then redirect(302, "https://translate.google.com/?sl=auto&tl=ja&text=${jump.1}")
+
+[Mitm]
+hostname = duckduckgo.com,www.google.cn

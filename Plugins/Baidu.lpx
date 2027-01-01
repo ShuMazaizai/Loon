@@ -1,0 +1,11 @@
+#!name=百度网页搜索过滤
+#!desc=只对百度搜索页面加入隐藏常见推广位的样式。效果取决于网页结构。
+#!homepage=https://github.com/ShuMazaizai/Loon/tree/loon
+#!date=2027-01-02
+#!tag=个人配置
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/(?:m|www)\.baidu\.com\/(?:$|\?ref|s\?|from=)/ && ${response.status} == 200 then response.body.replace(/<\/head>/i, "<style>[data-tuiguang],.ec-tuiguang,.ec_tuiguang,.result.c-container:has(.ec-tuiguang),.c-result:has(.ec_tuiguang){display:none!important}</style></head>")
+
+[Mitm]
+hostname = m.baidu.com,www.baidu.com

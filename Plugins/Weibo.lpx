@@ -1,0 +1,13 @@
+#!name=微博信息流
+#!desc=使用 fmz200 的微博主脚本，覆盖时间线、转发和详情。避开会员和账号接口。
+#!homepage=https://github.com/ShuMazaizai/Loon/tree/loon
+#!date=2027-01-02
+#!tag=个人配置
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(?:sdkconfig|get-lbs-cell-info)\.php(?:\?|$)/ then reject_dict(200)
+[Script]
+response if ${url} ~= /^https:\/\/m?api\.weibo\.(?:cn|com)\/2\/statuses\/(?:friends\/timeline|unread_(?:hot|friends)_timeline|container_timeline(?:_hot|_unread)?|extend|repost_timeline)(?:\?|$)/ then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/weibo/weibo_main.js") with requires_body=true, tag="微博时间线", timeout=10
+
+[Mitm]
+hostname = api.weibo.cn,mapi.weibo.cn,api.weibo.com,mapi.weibo.com,sdkapp.uve.weibo.com

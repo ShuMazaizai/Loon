@@ -1,0 +1,12 @@
+#!name=哔哩哔哩轻量净化与 CC 字幕
+#!desc=仅处理开屏、推荐流和字幕。推荐流脚本来自 kokoryh，字幕转换来自 ddgksf2013。不要同时启用其他 B 站净化。
+#!homepage=https://github.com/ShuMazaizai/Loon/tree/loon
+#!date=2027-01-02
+#!tag=个人配置
+
+[Script]
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/v2\/(?:feed\/index(?:\/story)?|splash\/(?:list|show|event\/list2))(?:\?|$)/ then script("https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js") with requires_body=true, tag="B站推荐与开屏", timeout=10
+response if ${url} ~= /^https:\/\/(?:aisubtitle|i0)\.hdslb\.com\/bfs\/subtitle\/[^?]+\.json(?:\?|$)/ then script("https://raw.githubusercontent.com/ddgksf2013/Scripts/master/bilibili_cc.js") with requires_body=true, tag="B站 CC 繁转简", timeout=10
+
+[Mitm]
+hostname = app.bilibili.com,aisubtitle.hdslb.com,i0.hdslb.com

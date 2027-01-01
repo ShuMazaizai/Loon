@@ -1,0 +1,14 @@
+#!name=微信读书与邮箱大师
+#!desc=微信读书精简由 Maasea 维护。邮箱大师仅处理 appconf 广告与推广入口，参考墨鱼，不解密邮件正文域名。
+#!homepage=https://github.com/ShuMazaizai/Loon/tree/loon
+#!date=2027-01-02
+#!tag=个人配置
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/appconf\.mail\.163\.com\/(?:mmad\/master\/get\.do|mailoperating\/mailmaster\/api\/operator\/get|mailmaster\/api\/config\/function\.do)(?:\?|$)/ then reject_dict(200)
+
+[Script]
+response if ${url} ~= /^https:\/\/i\.weread\.qq\.com\/(?:book\/(?:reading[sS]tat|chapterReview)|user\/profile|groups\/readerEntrance|review\/list|mobileSync)(?:[\/?]|$)/ then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/WeRead/weread.js") with requires_body=true, tag="微信读书精简", timeout=10
+
+[Mitm]
+hostname = appconf.mail.163.com,i.weread.qq.com

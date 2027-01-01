@@ -1,0 +1,24 @@
+#!name=美团、腾讯视频和哈啰
+#!desc=美团处理首页、推荐和启动图。腾讯视频与哈啰仅拦截部分广告入口，不接管账号、订单和密钥接口。来源参考 ZenmoFeiShi 与 fmz200。
+#!homepage=https://github.com/ShuMazaizai/Loon/tree/loon
+#!date=2027-01-02
+#!tag=个人配置
+
+[Rule]
+DOMAIN,iacc.stgw.qq.com,REJECT
+DOMAIN,tacc.video.qq.com,REJECT
+DOMAIN,api-htp.beizi.biz,REJECT
+DOMAIN,adservice.sigmob.cn,REJECT
+DOMAIN,tm.sigmob.cn,REJECT
+DOMAIN,mads.meituan.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/vv\.video\.qq\.com\/(?:get|diff)vmind(?:\?|$)/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wmapi\.meituan\.com\/api\/v7\/(?:loadInfo|openscreen|startpicture)(?:\?|$)/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_/ then reject_img(200)
+
+[Script]
+response if ${url} ~= /^https:\/\/(?:apimobile\.meituan\.com\/(?:aggroup\/indexTab|group\/v1\/deal\/searchpage\/(?:defaultword|hotword\/city\/divide\/hotrecommend))|feedguess\.meituan\.com\/lycoris\/scene\/(?:gwc_feed1_2265|personalcenter_2154)|mt-personalcenter\.meituan\.com\/usercenter\/display|mop\.meituan\.com\/api\/entryModule\/startupPicture)(?:[\/?]|$)/ then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/MT.js") with requires_body=true, tag="美团首页精简", timeout=10
+
+[Mitm]
+hostname = vv.video.qq.com,wmapi.meituan.com,img.meituan.net,apimobile.meituan.com,feedguess.meituan.com,mt-personalcenter.meituan.com,mop.meituan.com
