@@ -1,0 +1,5 @@
+# 可选定位规则，启用后可能影响正常定位。策略由主配置指定。
+# 来源 https://github.com/ShuMazaizai/QuantumultX/blob/main/iReloc.list
+DOMAIN-SUFFIX,gs-loc.apple.com
+DOMAIN-SUFFIX,gs-loc-cn.apple.com
+DOMAIN-KEYWORD,gs-loc

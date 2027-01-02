@@ -1,76 +1,86 @@
-# Loon
+# Loon 个人配置 · 可莉进阶版
 
-[在 iPhone 上导入 Loon 主配置](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2FShuMazaizai%2FLoon%2Floon%2FLoon.lcf) · [查看 loon 分支](https://github.com/ShuMazaizai/Loon/tree/loon) · [查看配置源码](https://github.com/ShuMazaizai/Loon/blob/loon/Loon.lcf)
+[在 iPhone 上导入](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2FShuMazaizai%2FLoon%2Floon%2FLoon.lcf) · [主配置源码](Loon.lcf) · [可莉进阶模板](https://github.com/luestr/ProxyResource/blob/b7f70ce6ed207a2225851f0a2827675a3a538fe3/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf) · [可莉插件中心](https://hub.kelee.one/)
 
-在 Loon 的「远程配置」中也可以粘贴以下地址。
+在 Loon 中选择「远程配置」并粘贴以下地址。
 
 ```text
 https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Loon.lcf
 ```
 
-配置与插件均维护在 `loon` 分支。首次使用请先备份，导入后在设备上单独添加节点订阅。请勿将带口令的订阅地址、证书或自己的完整备份上传到公开仓库。
+## 从上一版切换
 
-## 首次使用
+1. 先导出旧配置。更新或重新导入上面的**主配置**，只刷新插件无法替换旧的策略组和订阅清单。只在本机保存节点、证书、密钥和备份。
+2. 在「订阅节点」添加或恢复服务商订阅，先更新节点，再更新规则和插件。需要本地 Sub-Store 的用户请先确认插件已加载，订阅数据已迁入。在能访问远程资源的网络上完成第一次更新。
+3. 选择「规则」模式。确认末尾的 **LAN 和 CN REGION** 两份分流已成功加载。若 CN REGION 载入失败，部分国内请求可能被送往代理，先恢复规则再启用日常代理。
+4. 确认 HTTPDNS 拦截器、广告平台拦截器均已加载且启用。若保留了旧配置中的插件，停用与新版重复的单项、整合包和上一版自建插件。导入后重新检查 AI、喜鹊主服和美国出口的实际选择。
+5. 分流本身不需要 CA。需要 HTTPS 净化时，先核对远程插件，再在本机生成、安装并信任自己的 CA，启用所需的 MitM、复写和脚本。请不要把个人配置备份上传到此仓库。
 
-1. 保留一份当前配置备份。导入上面的主配置后，在「订阅节点」中添加服务商提供的 Loon 格式订阅，或添加自己在本地转换好的订阅。
-2. 更新节点。先在「美国节点」确认有可用线路，再更新规则和插件。若所在网络无法直连 GitHub，先用已有的可用网络导入。
-3. 出站模式选「规则」，确认下表中的几项选择。切到全局直连或全局代理时，不能靠这些策略组维持各应用独立出站。
-4. 仅使用分流和域名拦截可以不开 MitM。使用 HTTPS 净化时，先检查插件来源和作用域，再在设备上生成、安装并信任自己的 CA，开启 MitM、复写和脚本。不要导入他人的证书。
-5. 平时单独更新规则、插件和节点即可。重新导入整份主配置前先备份本机的节点、插件开关和策略选择，以免被覆盖。
+## 进阶模板与个人调整
 
-## 常用策略
+底稿为 iKeLee 的中文 [Loon 进阶配置](https://github.com/luestr/ProxyResource/blob/b7f70ce6ed207a2225851f0a2827675a3a538fe3/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf)，文件标注 2025-11-08。保留 21 项通用设置、8 个基础筛选、14 个网络场景、8 个手选组、6 个自动组和 1 个后备组。补充 7 条指定线路筛选和 13 个服务策略组。
 
-| 分组 | 初次使用建议 | 如何调整 |
-| --- | --- | --- |
-| AI | 新加坡高级 1 | 可指定日本高级 3。订阅未加载时检查是否停留在 REJECT |
-| AppleAI | 跟随 AI | 可单选美国节点。系统中继和私有云使用此组，常见第三方 AI 域名统一进 AI |
-| 喜鹊主服 | 香港实验性 1 | 也可选新加坡、美国、日本实验性 1 或直连 |
-| 喜鹊反代 | 直连 | 普通反代单独切换 |
-| 喜鹊SLC | 直连 | 需要代理时可单选美国实验性 1，优先于普通反代 |
-| 美国节点 | 美国自动 | GitHub、Google Voice 等使用。要固定高级 3，可在「美国」中选定再让「美国节点」跟随 |
-| 兜底分流 | 国内流量 | 未匹配流量可切到国外流量，后者起初跟随全球加速 |
-| IP、Speedtest | 国内流量 | 两组可独立改为国外流量。微信和 B 站优先按各自规则处理 |
-
-精确线路用 `[Remote Filter]` 按名称筛选，订阅名称不限。订阅到达后才会显示相符的节点。支持可选国旗、空格和一个前导零，1 号不会匹配 10 号。若上游重命名，请先从「通用代理 → 全部手选」临时选用，再改筛选表达式。地区组兼顾自动测速与手选，间隔 1200 秒，另有「地区后备」可选。
-
-## 分流和更新范围
-
-- 采用双栈与自动 IPv6 虚拟网卡。没有启用本地回环、共享代理、按家庭 Wi-Fi 自动切换或公共节点订阅。
-- App Store 应用下载采用单条 `iosapps.itunes.apple.com` 别名。在所在网络变慢时，注释掉 `[Host]` 中这一行并重载配置，让 DNS 恢复自动调度。
-- 只在需要复写的少数接口限制 UDP 443。小红书插件另有站内 QUIC 规则。未全局封锁 STUN。
-- AppleFlow 的 55 条规则经转换后写入主配置。iReloc 的 3 条单独放在可选插件。这两处都是快照，不会随 Quantumult X 源文件自动同步。
-- 「屏蔽系统更新」位于订阅规则，默认关闭。需要时自行启用，准备检查或安装更新前关闭。
-- 手动查询脚本来自 Loon0x00。运行时会通过选定线路访问 IP 或媒体检测服务。出口信息只显示 IP、地区、网络等，不含风险评分。
-
-## 插件选择
-
-启用 21 项，另有 7 项初始关闭。分流广告库仅使用一套 AdRules。专用插件处理具体 App，避免再叠加整合版去广告包。远程资源可能随作者更新而变化。
-
-| 用途 | 来源和边界 |
+| 项目 | 当前行为 |
 | --- | --- |
-| YouTube | fmz200 的单项插件，脚本来自 Maasea。未叠加双语字幕插件。客户端升级后需重新验证 |
-| B 站 | [BiliLite](Plugins/BiliLite.lpx) 仅处理开屏、推荐和 CC 繁转简，使用 Sparkle 和墨鱼脚本 |
-| 美团、腾讯视频、哈啰 | [Daily](Plugins/Daily.lpx) 使用美团脚本并限制部分广告域名与路径，部分 SDK 域名也由其他 App 使用 |
-| 微信读书、邮箱大师 | [Read](Plugins/Read.lpx) 使用 Maasea 读书脚本，邮箱只处理指定推广接口 |
-| 微博、百度、浏览器 | [微博时间线](Plugins/Weibo.lpx)、[百度搜索样式](Plugins/Baidu.lpx)、[快捷搜索](Plugins/Search.lpx) |
-| 其他单项 | 小红书、知乎、闲鱼、酷安、12306、航旅纵横、瑞幸、大麦、联通、移动、菜鸟、什么值得买、彩云、百度网盘均采用 fmz200 分拆版 |
-| 初始关闭 | 高德地图、网易云音乐、威锋、微信小程序、Sub-Store、BoxJS、[iReloc](Plugins/iReloc.lpx)。按需单独启用，定位异常时先关 iReloc |
+| 默认分流 | 局域网及中国大陆按原版远程规则直连，其他未命中请求进入「兜底后备策略」。不再默认把未知流量送往直连 |
+| 自动选择 | 每个地区每 60 秒测速，切换容差 50 毫秒。后备依次尝试香港、台湾、日本、韩国、新加坡、美国，超时门槛 2000 毫秒 |
+| 网络场景 | 默认 Wi-Fi 和蜂窝使用相应策略。移除了原作者的示例 Wi-Fi 及专用 DNS，连接普通 Wi-Fi 不会自动直连。只有路由器本身提供代理时才需要在本机指定 SSID |
+| 网络栈 | 沿用 IPv4、系统 DNS 和禁用 STUN。通话或实时语音异常时可在本机单独测试 disable-stun=false。主配置没有额外全局阻断 UDP 443 |
+| DNS 拒绝 | LoopbackIP 是拒绝域名时的 DNS 应答方式。没有启用本地回环隧道、IP 反射或 LocalDevVPN |
+| 应用下载 | 沿用[可莉的 App Store CNAME 方法](https://t.me/s/ibilibili/1027)，只给 iosapps.itunes.apple.com 指定金山云别名。速度取决于运营商，若变慢可注释该条 Host |
+| 规则更新 | 进阶版原有 6 个远程分流地址全部保留。其余 9 个默认分流取自可莉 [ShuntRules](https://github.com/luestr/ShuntRules)，LAN 与 CN REGION 固定在最后 |
+| 额外功能 | iReloc、屏蔽系统更新、IP 归属地 3 个订阅规则默认关闭。iReloc 只在需要时启用，可能影响正常定位 |
 
-Safari 快捷搜索需要将搜索引擎设为 DuckDuckGo 并启用相应的 HTTPS 复写。例如输入 `gh loon` 或 `loon gh` 就能跳转 GitHub 搜索。普通查询不改写。
+### 喜鹊 IPv6 线路
 
-| 快捷词 | 对应站点 |
+默认设置下无法使用纯 IPv6 反代。需要时在本机配置的 `[General]` 中**替换**原来的两行，重载后再测试。请避免同一个键重复出现。
+
+```ini
+ip-mode=dual
+ipv6-vif=auto
+```
+
+### 常用选线
+
+| 策略 | 选择建议 |
 | --- | --- |
-| gh / yt / bli / db | GitHub / YouTube / 哔哩哔哩 / 豆瓣 |
-| bd / zh / yd / zdm | 百度 / 知乎 / 有道 / 什么值得买 |
-| wb / wk / tw / tb / jd | 微博 / 中文维基百科 / X / 淘宝 / 京东 |
-| trc / tre / trj | 翻译到中文 / 英文 / 日文 |
+| AI | 首选新加坡高级 1，备选日本高级 3。可切到美国自动或全球手动。首次同步节点后检查实际选择 |
+| AppleAI | 默认跟随 AI，也可单独选美国出口。AppleFlow 的 Siri 直连规则保留。ChatGPT、Claude、Gemini、Grok 等共用域名由本地规则优先交给 AI |
+| 喜鹊主服 | 建议香港实验性 1。可手选港、日、新、美的实验性 1。日本出口受限时请切到香港或新加坡 |
+| 喜鹊反代、喜鹊SLC | 两组独立。普通反代默认直连，SLC 先于普通后缀匹配，可单选美国实验性 1 |
+| 美国出口 | 供 GitHub、Google Voice 等使用。美国自动、高级 3、美国手动可选 |
+| TikTok、国际媒体 | 首项沿用模板的新国手动场景。可以改选美国或其他候选。Netflix 和 YouTube 同属国际媒体 |
+| Speedtest | 默认全球手动场景。测试直连时选 DIRECT |
+| 哔哩哔哩、Spotify、苹果服务 | 分别保留独立控制。哔哩哔哩和普通苹果服务首项为直连 |
 
-## 维护参考
+筛选使用名称正则，无需提前写入实际节点。支持有无国旗、不同空格及一个前导零，1 号不会命中 10 号。若上游更名，先切到手选场景并核对订阅后的名称。没有对应地区的线路时，请为依赖该地区的策略选择可用出口。
 
-- [Loon 手册](https://nsloon.app/docs/Loon/config-example/) · [官方配置示例](https://github.com/Loon0x00/LoonExampleConfig) · [官方查询脚本](https://github.com/Loon0x00/LoonScript)
-- [可莉进阶配置](https://github.com/luestr/ProxyResource/blob/main/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf) · [插件中心](https://hub.kelee.one/) · [墨鱼 Quantumult X](https://ddgksf2013.top/Profile/QuantumultX.conf)
-- [fmz200 分拆插件](https://github.com/fmz200/wool_scripts/tree/main/Loon/plugin/split) · [Sparkle](https://github.com/kokoryh/Sparkle) · [Maasea](https://github.com/Maasea/sgmodule) · [ZenmoFeiShi](https://github.com/ZenmoFeiShi/Qx) · [墨鱼脚本](https://github.com/ddgksf2013/Scripts)
-- [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Loon) · [AdRules](https://github.com/Cats-Team/AdRules) · [RuleGo](https://github.com/ConnersHua/RuleGo) · [AppleFlow](https://github.com/Kianuni/AppleFlow) · [墨鱼分流](https://github.com/ddgksf2013/Filter)
-- [Sub-Store](https://github.com/sub-store-org/Sub-Store) · [BoxJS](https://github.com/chavyleung/scripts)
+## 插件来源
 
-更换同一 App 的插件前先关闭旧版。遇到误杀，先看 Loon 请求记录中的匹配规则，再逐项排查复写和脚本。不要用关闭上游证书校验的方式解决连接异常。
+主配置引用维护者的远程地址，未把第三方插件正文重新发布到本仓库。默认开启 31 个插件。
+
+| 来源 | 开启数量 | 内容 |
+| --- | ---: | --- |
+| [可莉](https://hub.kelee.one/) | 27 | HTTPDNS 拦截、广告平台拦截、快捷搜索、防 DNS 泄漏、BoxJS、Sub-Store 和 21 项应用插件 |
+| [Loon 官方](https://github.com/Loon0x00/LoonScript/tree/main/MediaCheck) | 1 | MediaCheck，手动查询出口 IP 和流媒体。运行时会访问第三方测试服务 |
+| [Kianuni](https://github.com/Kianuni/AppleFlow) | 1 | AppleFlow 原生 Loon 插件。插件中的 PROXY 绑定 AppleAI，APNs 和第三方 AI 的特殊分流由主配置处理 |
+| [fmz200](https://github.com/fmz200/wool_scripts/tree/main/Loon/plugin/split) | 2 | 美团及美团外卖、中国移动 |
+
+**可莉的 21 项应用插件**覆盖 YouTube、哔哩哔哩、小红书、微博、知乎、闲鱼、酷安、12306、航旅纵横、瑞幸、大麦、菜鸟、什么值得买、彩云天气、百度网盘、百度搜索、腾讯视频、网易邮箱大师、智联招聘、腾讯文档和 123 云盘。
+
+**另外 8 项默认关闭**，包括 TestFlight、Script Hub、可莉节点检测、高德地图、网易云音乐、微信小程序、Spotify 和中国联通。需要可莉节点检测时先关官方 MediaCheck。联通插件含较宽的 URL 匹配，建议用到时再开。
+
+- 使用[可莉快捷搜索](https://github.com/luestr/ProxyResource/blob/main/Resource/Markdown/QuickSearch/README.md)前将 Safari 搜索引擎设为 DuckDuckGo。试试 `gh loon`。快捷词及无前缀搜索行为由上游决定。
+- 上一版的 AdRules、单独的 B 站繁转简、微信读书、哈啰和部分网页改写未另行叠加。YouTube 只启用一个主插件。插件覆盖范围与之前不同。
+- 旧版 [Plugins](Plugins) 文件仅保留给旧订阅，当前版本没有引用其中任何插件。个人 DNS 别名也未放入本仓库。
+
+## 维护与回退
+
+- 更新日常规则和插件只需刷新相应资源。上游发布的新主模板不会自动覆盖个人选线与策略。更新整份配置前备份本地更改。
+- 先检查资源下载状态，再核对请求命中规则和策略。检查 AppleAI 时可看 mask.icloud.com，检查 AI 时可看 api.openai.com。已有连接可能需要重连。
+- 配置发布前核对了进阶模板、插件链接出处、分组引用、线路筛选和本地分流。未在 iPhone 上运行，无法保证所有上游插件实时可达或互不影响。
+- [查看上一版](https://github.com/ShuMazaizai/Loon/tree/0c2c54a2f52f51cba05235574c5112073ef3f277) · [上一版主配置原文](https://raw.githubusercontent.com/ShuMazaizai/Loon/0c2c54a2f52f51cba05235574c5112073ef3f277/Loon.lcf)。上一版还引用原先分支内的插件及其他远程资源。
+
+## 署名
+
+本主配置由 ShuMazaizai/Loon 基于 [iKeLee](https://t.me/iKeLee) 的 [ProxyResource 进阶模板](https://github.com/luestr/ProxyResource/blob/b7f70ce6ed207a2225851f0a2827675a3a538fe3/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf) 改编，修改了网络场景、选线、分流、插件、主机映射和证书设置。主配置按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 共享。其他规则及插件的权利归各自作者所有，另见 [AppleFlow](https://github.com/Kianuni/AppleFlow)、[墨鱼分流](https://github.com/ddgksf2013/Filter) 和[个人定位规则来源](https://github.com/ShuMazaizai/QuantumultX/blob/main/iReloc.list)。

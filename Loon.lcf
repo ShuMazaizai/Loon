@@ -1,36 +1,49 @@
-# Loon · iPhone 个人主配置  |  2027-01-02  |  适用 3.5.5
-# 更新入口 https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Loon.lcf
-# 首次导入后在手机内添加节点订阅，更新资源，出站选「规则」。订阅口令、证书只保留在设备上。
-# 参考 ddgksf2013 的 Quantumult X V274 和 iKeLee 的 Loon 进阶配置。具体来源见 README。
-# 上游订阅名可自定。精确线路通过筛选展开，节点尚未加载时不引用不存在的单节点。
+# Loon 个人配置 · 可莉进阶版 · 2027-01-02
+# https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Loon.lcf
+# 原作 Loon 进阶配置 · iKeLee (https://t.me/iKeLee) · 2025-11-08
+# 原始模板 https://github.com/luestr/ProxyResource/blob/b7f70ce6ed207a2225851f0a2827675a3a538fe3/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf
+# 改编 ShuMazaizai / Loon · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+# 调整了网络场景和个人选线，增加服务分流、应用下载别名和维护者插件。第三方资源由各作者维护。
+# 导入前备份，节点和 CA 只在本机添加。出站选规则模式。需要原生 IPv6 时见 README。
 
 [General]
-ip-mode = dual
-ipv6-vif = auto
-dns-server = 223.5.5.5,119.29.29.29
-real-ip = *.10099.com.cn,*.cmpassport.com,*.jegotrip.com.cn,*.icitymobile.mobi,id6.me,*.pingan.com.cn,guzzoni.apple.com,*.guzzoni.apple.com,siri.apple.com,*.siri.apple.com,dejavu.apple.com,sequoia.apple.com,smoot.apple.com,*.smoot.apple.com
-skip-proxy = 127.0.0.1,localhost,*.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,guzzoni.apple.com,*.guzzoni.apple.com,siri.apple.com,*.siri.apple.com,dejavu.apple.com,sequoia.apple.com,smoot.apple.com,*.smoot.apple.com
-bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,224.0.0.0/4,255.255.255.255/32,24.105.30.129/32,185.60.112.157/32,185.60.112.158/32,182.162.132.1/32
-sni-sniffing = true
-disable-stun = false
-udp-fallback-mode = REJECT
-allow-wifi-access = false
-mitm-on-wifi-access = false
-interface-mode = auto
-test-timeout = 3
-proxy-test-url = http://www.gstatic.com/generate_204
-internet-test-url = http://www.aliyun.com
-disconnect-on-policy-change = false
-# 仅在自己的路由器已经代理时使用。把下行的示例替换为实际名称后在本机启用。
-# ssid-trigger = "default":rule,"cellular":rule,"Example Wi-Fi":direct
+ip-mode=v4-only
+ipv6-vif=off
+dns-server=system
+sni-sniffing=true
+disable-stun=true
+dns-reject-mode=LoopbackIP
+domain-reject-mode=DNS
+udp-fallback-mode=REJECT
+wifi-access-http-port=7222
+wifi-access-socks5-port=7221
+allow-wifi-access=false
+interface-mode=auto
+test-timeout=5
+disconnect-on-policy-change=false
+internet-test-url=http://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url=http://www.gstatic.com/generate_204
+resource-parser=https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+geoip-url=https://geodata.kelee.one/Country-Masaiki.mmdb
+ipasn-url=https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
+skip-proxy=192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, e.crashlynatics.com
+bypass-tun=10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32
 
 [Proxy]
 
 [Remote Proxy]
-# 此处在公开版中留空。用「订阅节点」添加可用的 Loon 订阅。
 
 [Remote Filter]
-# 指定线路。只容许旗帜、空白和一位前导零的差异，防止把 1 号误选成 10 号。
+香港节点=NameRegex, FilterKey="^(?=.*((?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+台湾节点=NameRegex, FilterKey="^(?=.*((?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+日本节点=NameRegex, FilterKey="^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+韩国节点=NameRegex, FilterKey="^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+新国节点=NameRegex, FilterKey="^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+美国节点=NameRegex, FilterKey="^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+游戏节点=NameRegex, FilterKey="^(?=.*((?i)游戏|🎮|(\b(GAME)(\d+)?\b)))(?!.*((?i)回国|校园)).*$"
+全球节点=NameRegex, FilterKey="^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+
+# 个人选线。按地区、线路和完整编号筛选，不会把 1 号匹配成 10 号。
 新高一 = NameRegex, FilterKey="(?i)^\s*(?:🇸🇬\s*)?新加坡高级\s*IEPL\s*专线\s*0?1\s*$"
 日高三 = NameRegex, FilterKey="(?i)^\s*(?:🇯🇵\s*)?日本高级\s*IEPL\s*专线\s*0?3\s*$"
 美高三 = NameRegex, FilterKey="(?i)^\s*(?:🇺🇸\s*)?美国高级\s*IEPL\s*专线\s*0?3\s*$"
@@ -39,125 +52,84 @@ disconnect-on-policy-change = false
 新实一 = NameRegex, FilterKey="(?i)^\s*(?:🇸🇬\s*)?新加坡实验性\s*IEPL\s*专线\s*0?1\s*$"
 美实一 = NameRegex, FilterKey="(?i)^\s*(?:🇺🇸\s*)?美国实验性\s*IEPL\s*专线\s*0?1\s*$"
 
-# 地区测速排除通知、过期信息、回国和游戏专线。手选列表仍可找到游戏专线。
-手选池 = NameRegex, FilterKey="(?i)^(?!.*(?:流量|到期|剩余|重置|官网|客服|套餐|订阅|通知|失效|过期|更新地址|邀请|expire|traffic)).+$"
-测速池 = NameRegex, FilterKey="(?i)^(?!.*(?:流量|到期|剩余|重置|官网|客服|套餐|订阅|通知|失效|过期|更新地址|邀请|网易|墨鱼|回国|校园|游戏|🎮|game|expire|traffic)).+$"
-港区 = NameRegex, FilterKey="(?i)^(?!.*(?:回国|游戏|🎮|校园|game|流量|到期|官网|订阅|剩余|通知)).*(?:🇭🇰|香港|Hong\s*Kong|\bHKG?\d*\b).*$"
-台区 = NameRegex, FilterKey="(?i)^(?!.*(?:回国|游戏|🎮|校园|game|流量|到期|官网|订阅|剩余|通知)).*(?:🇹🇼|台湾|台灣|臺灣|台北|Taiwan|\bTWN?\d*\b).*$"
-日区 = NameRegex, FilterKey="(?i)^(?!.*(?:回国|游戏|🎮|校园|game|流量|到期|官网|订阅|剩余|通知)).*(?:🇯🇵|日本|东京|大阪|Japan|\bJPN?\d*\b).*$"
-新区 = NameRegex, FilterKey="(?i)^(?!.*(?:回国|游戏|🎮|校园|game|流量|到期|官网|订阅|剩余|通知)).*(?:🇸🇬|新加坡|狮城|獅城|Singapore|\bSGP?\d*\b).*$"
-美区 = NameRegex, FilterKey="(?i)^(?!.*(?:回国|游戏|🎮|校园|game|流量|到期|官网|订阅|剩余|通知)).*(?:🇺🇸|美国|美國|洛杉矶|西雅图|United\s*States|\bUSA?\d*\b).*$"
-
 [Proxy Group]
-# 常用选择。AI 和两条喜鹊线路各自记录选择，彼此独立。
-AI = select,新高一,日高三,REJECT,通用代理,美国节点,DIRECT,img-url=brain.head.profile.system
-AppleAI = select,AI,美国节点,通用代理,DIRECT,REJECT,img-url=apple.logo.system
-喜鹊主服 = select,港实一,新实一,美实一,日实一,DIRECT,通用代理,img-url=play.tv.system
-喜鹊反代 = select,DIRECT,通用代理,img-url=arrow.triangle.swap.system
-喜鹊SLC = select,DIRECT,美实一,港实一,新实一,日实一,通用代理,img-url=film.system
-全球加速 = select,自动选择,地区后备,全部手选,通用代理,香港节点,台湾节点,日本节点,狮城节点,美国节点,DIRECT,img-url=globe.system
-国内流量 = select,DIRECT,通用代理,AI
-国外流量 = select,全球加速,通用代理,AI,DIRECT
-IP = select,国内流量,国外流量,REJECT,AI
-Speedtest = select,国内流量,国外流量,img-url=speedometer.system
-TikTok = select,美国节点,美实一,通用代理
-苹果服务 = select,DIRECT,香港节点,台湾节点,美国节点,日本节点,狮城节点,通用代理,img-url=apple.logo.system
-哔哩哔哩 = select,DIRECT,香港节点,台湾节点,IP
-声田音乐 = select,美国节点,自动选择,DIRECT,台湾节点,香港节点,日本节点,狮城节点,通用代理,img-url=music.note.system
-国际媒体 = select,台湾节点,自动选择,DIRECT,香港节点,日本节点,美国节点,狮城节点,通用代理,img-url=tv.system
-兜底分流 = select,国内流量,国外流量,自动选择,全球加速,地区后备,香港节点,台湾节点,日本节点,狮城节点,美国节点,img-url=arrow.uturn.right.system
+# 常用服务。切换 AI 不改变喜鹊出口，AppleAI 可独立选线。
+AI=select, 新高一, 日高三, 美国自动场景, 新国手动场景, 日本手动场景, 全球手动场景, 兜底后备策略, DIRECT, REJECT, img-url=brain.head.profile.system
+AppleAI=select, AI, 美国出口, 美国手动场景, 全球手动场景, DIRECT, REJECT, img-url=apple.logo.system
+喜鹊主服=select, 港实一, 新实一, 美实一, 日实一, DIRECT, 全球手动场景, 兜底后备策略, img-url=play.tv.system
+喜鹊反代=select, DIRECT, 全球手动场景, 兜底后备策略, img-url=arrow.triangle.swap.system
+喜鹊SLC=select, DIRECT, 美实一, 港实一, 新实一, 日实一, 全球手动场景, 兜底后备策略, img-url=film.system
+美国出口=select, 美国自动场景, 美高三, 美国手动场景
+TikTok=select, 新国手动场景, 美实一, 美国出口, 全球手动场景
+Speedtest=select, 全球手动场景, DIRECT, 兜底后备策略, AI, img-url=speedometer.system
+国际媒体=select, 新国手动场景, 台湾自动场景, 香港自动场景, 日本自动场景, 美国出口, 全球手动场景, 兜底后备策略, DIRECT, img-url=tv.system
+哔哩哔哩=select, DIRECT, 香港自动场景, 台湾自动场景, 香港手动场景, 台湾手动场景, IP
+Spotify=select, 美国出口, 香港自动场景, 台湾自动场景, 全球手动场景, 兜底后备策略, DIRECT, img-url=music.note.system
+苹果服务=select, DIRECT, 美国出口, 全球手动场景, 兜底后备策略, img-url=apple.logo.system
+IP=select, DIRECT, 兜底后备策略, 全球手动场景, AI, REJECT
 
-# 可莉进阶版的手选、自动和后备分层。美国高级 3 也可在美国节点里直接选。
-通用代理 = select,自动选择,全部手选,地区后备,香港节点,台湾节点,日本节点,狮城节点,美国节点
-全部手选 = select,手选池
-美国 = select,美高三,美国自动,美区
-香港节点 = select,香港自动,港区
-台湾节点 = select,台湾自动,台区
-日本节点 = select,日本自动,日区
-狮城节点 = select,狮城自动,新区
-美国节点 = select,美国自动,美国,美区
-自动选择 = url-test,测速池,interval=1200,tolerance=0,img-url=bolt.system
-香港自动 = url-test,港区,interval=1200,tolerance=0
-台湾自动 = url-test,台区,interval=1200,tolerance=0
-日本自动 = url-test,日区,interval=1200,tolerance=0
-狮城自动 = url-test,新区,interval=1200,tolerance=0
-美国自动 = url-test,美区,interval=1200,tolerance=0
-地区后备 = fallback,香港自动,台湾自动,日本自动,狮城自动,美国自动,interval=1200,max-timeout=3000
+# --------------------------------
+# 场景策略。未指定任何直连 Wi-Fi，默认 Wi-Fi 和蜂窝均使用对应策略。
+香港手动场景=ssid, default=香港手动策略, cellular=香港手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+台湾手动场景=ssid, default=台湾手动策略, cellular=台湾手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+日本手动场景=ssid, default=日本手动策略, cellular=日本手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+韩国手动场景=ssid, default=韩国手动策略, cellular=韩国手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+新国手动场景=ssid, default=新国手动策略, cellular=新国手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+美国手动场景=ssid, default=美国手动策略, cellular=美国手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+游戏手动场景=ssid, default=游戏手动策略, cellular=游戏手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+全球手动场景=ssid, default=全球手动策略, cellular=全球手动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+香港自动场景=ssid, default=香港自动策略, cellular=香港自动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+台湾自动场景=ssid, default=台湾自动策略, cellular=台湾自动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+日本自动场景=ssid, default=日本自动策略, cellular=日本自动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+韩国自动场景=ssid, default=韩国自动策略, cellular=韩国自动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+新国自动场景=ssid, default=新国自动策略, cellular=新国自动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+美国自动场景=ssid, default=美国自动策略, cellular=美国自动策略, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+# --------------------------------
+# 地区策略
+香港手动策略=select, 香港节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾手动策略=select, 台湾节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本手动策略=select, 日本节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国手动策略=select, 韩国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国手动策略=select, 新国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国手动策略=select, 美国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+游戏手动策略=select, 游戏节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
+全球手动策略=select, 全球节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+香港自动策略=url-test, 香港节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾自动策略=url-test, 台湾节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本自动策略=url-test, 日本节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国自动策略=url-test, 韩国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国自动策略=url-test, 新国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国自动策略=url-test, 美国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+
+# --------------------------------
+# 兜底策略后备
+兜底后备策略=fallback, 香港自动场景, 台湾自动场景, 日本自动场景, 韩国自动场景, 新国自动场景, 美国自动场景, interval=60, max-timeout=2000, img-url=arrow.triangle.2.circlepath.system
 
 [Rule]
-# 同一后缀下的 SLC 必须在大范围反代前面。
+# 原进阶模板的透明代理网段。198.18.0.0/15 已包含 198.18.0.0/16。
+IP-CIDR,28.0.0.0/8,DIRECT
+IP-CIDR,198.18.0.0/15,DIRECT
+IP-CIDR6,fc00::/18,DIRECT
+
+# 在普通反代之前处理 SLC。
 DOMAIN-SUFFIX,ufvvlvbs.223789.xyz,喜鹊SLC
 DOMAIN-SUFFIX,023168.xyz,喜鹊主服
 DOMAIN-SUFFIX,223789.xyz,喜鹊反代
 DOMAIN-SUFFIX,772389.xyz,喜鹊反代
 DOMAIN-SUFFIX,012214.xyz,喜鹊反代
-DOMAIN,egv4py1c-ios.mobile-messenger.intercom.com,全球加速
-DOMAIN,flowercloud.net,全球加速
+DOMAIN,egv4py1c-ios.mobile-messenger.intercom.com,兜底后备策略
+DOMAIN,flowercloud.net,兜底后备策略
 DOMAIN,hatch.metaaivm.com,AI
-# DOMAIN-KEYWORD,saily,全球加速
-
-# 让复写接收这些请求。直连优先于订阅广告库。
-DOMAIN,ad.12306.cn,DIRECT
-DOMAIN,sdkapp.uve.weibo.com,DIRECT
-DOMAIN,msg.umengcloud.com,DIRECT
-DOMAIN-SUFFIX,ddgksf2013.top,通用代理
 DOMAIN,iosapps.itunes.apple.com,DIRECT
 DOMAIN,iosapps.itunes.apple.com.download.ks-cdn.com,DIRECT
-DOMAIN,voice.google.com,美国节点
-DOMAIN,lens.l.google.com,美国节点
-# 部分网络首次拉取远程规则要先选一个可用的美国节点。Copilot 先交给 AI。
+DOMAIN,voice.google.com,美国出口
+DOMAIN,lens.l.google.com,美国出口
 DOMAIN-SUFFIX,githubcopilot.com,AI
 DOMAIN,copilot-proxy.githubusercontent.com,AI
 DOMAIN,copilot-telemetry.githubusercontent.com,AI
 DOMAIN,copilot-telemetry-service.githubusercontent.com,AI
-DOMAIN-SUFFIX,github.com,美国节点
-DOMAIN-SUFFIX,githubusercontent.com,美国节点
 
-# 只对指定 API 拦截 UDP 443。小红书插件另有该服务的 QUIC 规则。
-AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN,edith.xiaohongshu.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN,rec.xiaohongshu.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-# 如需大范围限制 UDP，请先评估通话和系统服务的影响，再将下列规则移到规则段开头并启用。
-# AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-# PROTOCOL,QUIC,REJECT
-# PROTOCOL,STUN,REJECT
-
-# AppleFlow-All 快照。Siri、来电筛选和 APNs 保持直连。
-DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
-DOMAIN-SUFFIX,siri.apple.com,DIRECT
-DOMAIN,dejavu.apple.com,DIRECT
-DOMAIN,sequoia.apple.com,DIRECT
-DOMAIN-SUFFIX,smoot.apple.com,DIRECT
-DOMAIN,identity.apple.com,DIRECT
-DOMAIN-SUFFIX,push.apple.com,DIRECT
-DOMAIN-KEYWORD,apple.com.edgekey.net,DIRECT
-IP-CIDR,17.249.0.0/16,DIRECT,no-resolve
-IP-CIDR,17.252.0.0/16,DIRECT,no-resolve
-IP-CIDR,17.57.144.0/22,DIRECT,no-resolve
-IP-CIDR,17.188.128.0/18,DIRECT,no-resolve
-IP-CIDR,17.188.20.0/23,DIRECT,no-resolve
-IP-CIDR6,2403:300:a42::/48,DIRECT,no-resolve
-IP-CIDR6,2403:300:a51::/48,DIRECT,no-resolve
-IP-CIDR6,2620:149:a44::/48,DIRECT,no-resolve
-IP-CIDR6,2a01:b740:a42::/48,DIRECT,no-resolve
-
-# Apple 私有云、系统中继与 Lens。AppleAI 默认跟随 AI。
-DOMAIN,gspe1-ssl.ls.apple.com,AppleAI
-DOMAIN-SUFFIX,issuer.apple.com,AppleAI
-DOMAIN-SUFFIX,ropes.apple.com,AppleAI
-DOMAIN,mask-api.icloud.com,AppleAI
-DOMAIN,mask.icloud.com,AppleAI
-DOMAIN,mask-h2.icloud.com,AppleAI
-DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,AppleAI
-DOMAIN-SUFFIX,app.apple.com,AppleAI
-DOMAIN-SUFFIX,apple-relay.apple.com,AppleAI
-DOMAIN-SUFFIX,apple-relay.cloudflare.com,AppleAI
-DOMAIN-SUFFIX,apple-relay.fastly-edge.com,AppleAI
-DOMAIN-SUFFIX,apple-relay.akamaized.net,AppleAI
-DOMAIN-SUFFIX,cp4.cloudflare.com,AppleAI
-DOMAIN,lens.google.com,AppleAI
-
-# 与系统扩展共用域名的独立应用统一使用 AI 组。
+# AppleFlow 原生插件接管 Siri 与 Apple 私有云。以下第三方共用域名优先用 AI。
 DOMAIN-SUFFIX,openai.com,AI
 DOMAIN-SUFFIX,chatgpt.com,AI
 DOMAIN-SUFFIX,chat.com,AI
@@ -182,86 +154,114 @@ DOMAIN-SUFFIX,anthropic.com,AI
 DOMAIN-SUFFIX,claude.ai,AI
 DOMAIN-SUFFIX,claude.com,AI
 DOMAIN-SUFFIX,claudeusercontent.com,AI
+DOMAIN-SUFFIX,x.ai,AI
+DOMAIN-SUFFIX,grok.com,AI
 
-# 局域网、微信和最终策略。大陆 IP 直连由最后一份订阅规则提供。
-IP-CIDR,182.254.116.0/24,DIRECT,no-resolve
-IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
-IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
-IP-CIDR6,fc00::/7,DIRECT,no-resolve
-IP-CIDR6,fe80::/10,DIRECT,no-resolve
-FINAL,兜底分流
+# APNs 直连。参考 Kianuni/AppleFlow 的 Apple-APNs-Direct，IP 段不触发额外 DNS 查询。
+DOMAIN,identity.apple.com,DIRECT
+DOMAIN-SUFFIX,push.apple.com,DIRECT
+DOMAIN-KEYWORD,apple.com.edgekey.net,DIRECT
+IP-CIDR,17.249.0.0/16,DIRECT,no-resolve
+IP-CIDR,17.252.0.0/16,DIRECT,no-resolve
+IP-CIDR,17.57.144.0/22,DIRECT,no-resolve
+IP-CIDR,17.188.128.0/18,DIRECT,no-resolve
+IP-CIDR,17.188.20.0/23,DIRECT,no-resolve
+IP-CIDR6,2403:300:a42::/48,DIRECT,no-resolve
+IP-CIDR6,2403:300:a51::/48,DIRECT,no-resolve
+IP-CIDR6,2620:149:a44::/48,DIRECT,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,DIRECT,no-resolve
+
+# 大陆分流由最后的 CN REGION 提供。其余未匹配请求沿用可莉的地区后备顺序。
+FINAL, 兜底后备策略
 
 [Remote Rule]
-# 先放误杀修正和专用服务，后放范围更大的列表。系统更新拦截按需开启。
+# 可选功能优先于苹果服务。系统更新拦截、定位规则初始关闭。
+https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Rules/iReloc.lsr, policy=REJECT, tag=iReloc, enabled=false
 https://raw.githubusercontent.com/ddgksf2013/Filter/master/BlockiOSUpdate.list, policy=REJECT, tag=屏蔽系统更新, enabled=false
-https://raw.githubusercontent.com/ddgksf2013/Filter/master/Unbreak.list, policy=DIRECT, tag=墨鱼规则修正, enabled=true
-https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules.list, policy=REJECT, tag=广告终结者, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/WeChat/WeChat.list, policy=DIRECT, tag=微信直连, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Speedtest/Speedtest.list, policy=Speedtest, tag=测速服务, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/BiliBili/BiliBili.list, policy=哔哩哔哩, tag=哔哩哔哩, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list, policy=TikTok, tag=TikTok, enabled=true
-https://raw.githubusercontent.com/ddgksf2013/Filter/master/anti-ip-attribution.list, policy=IP, tag=IP归属地, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/AI.list, policy=AI, tag=海外AI服务, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/GitHub/GitHub.list, policy=美国节点, tag=GitHub, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Spotify/Spotify.list, policy=声田音乐, tag=Spotify, enabled=true
-https://raw.githubusercontent.com/ddgksf2013/Filter/master/Streaming.list, policy=国际媒体, tag=国际媒体, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Apple/Apple_Domain.list, policy=苹果服务, tag=苹果域名, enabled=true
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Apple/Apple.list, policy=苹果服务, tag=苹果服务, enabled=true
-https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Proxy.list, policy=全球加速, tag=全球加速, enabled=true
-https://raw.githubusercontent.com/Loon0x00/LoonLiteRules/main/direct/cn.list, policy=DIRECT, tag=中国大陆IP, enabled=true
+
+# 可莉进阶版的服务分流，分别接入个人策略组。
+https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=TikTok, tag=TikTok, enabled=true
+https://kelee.one/Tool/Loon/Lsr/AI.lsr, policy=AI, tag=AI, enabled=true
+https://kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr, policy=Speedtest, tag=Speedtest Intl, enabled=true
+https://rule.kelee.one/Loon/Netflix.lsr, policy=国际媒体, tag=Netflix, enabled=true
+
+# 可莉 ShuntRules。先匹配专用服务，范围较大的媒体、苹果与地区规则放在后面。
+https://rule.kelee.one/Loon/WeChat.lsr, policy=DIRECT, tag=微信, enabled=true
+https://rule.kelee.one/Loon/GitHub.lsr, policy=美国出口, tag=GitHub, enabled=true
+https://rule.kelee.one/Loon/GoogleVoice.lsr, policy=美国出口, tag=Google Voice, enabled=true
+https://rule.kelee.one/Loon/BiliBili.lsr, policy=哔哩哔哩, tag=哔哩哔哩, enabled=true
+https://rule.kelee.one/Loon/Spotify.lsr, policy=Spotify, tag=Spotify, enabled=true
+https://rule.kelee.one/Loon/YouTube.lsr, policy=国际媒体, tag=YouTube, enabled=true
+https://rule.kelee.one/Loon/Speedtest.lsr, policy=Speedtest, tag=测速补充, enabled=true
+https://rule.kelee.one/Loon/GlobalMedia.lsr, policy=国际媒体, tag=国际媒体, enabled=true
+https://rule.kelee.one/Loon/Apple.lsr, policy=苹果服务, tag=苹果服务, enabled=true
+# 按需开启。专用服务优先于 IP 归属地规则。
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/anti-ip-attribution.list, policy=IP, tag=IP归属地, enabled=false
+
+# 保留原模板的 LAN、CN REGION 顺序。
+https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
 
 [Host]
-# App Store 下载仅使用一个 CNAME。网络不合适时删掉下一行恢复自动调度。
+# iKeLee 的 App Store 下载优化。如本地线路更慢，可单独注释下一行。
 iosapps.itunes.apple.com = iosapps.itunes.apple.com.download.ks-cdn.com
-*.icloud.com = server:119.29.29.29
-*.icloud.com.cn = server:119.29.29.29
-*.tencent.com = server:119.29.29.29
-*.weixin.com = server:119.29.29.29
 
 [Rewrite]
 
 [Script]
-# 手动查询时会经所选节点访问第三方测试服务。脚本来自 Loon0x00。
-generic then script("https://raw.githubusercontent.com/Loon0x00/LoonExampleConfig/master/Script/generic_example.js") with tag="出口 IP 与位置", img_url="location.fill.viewfinder.system", timeout=15
-generic then script("https://raw.githubusercontent.com/Loon0x00/LoonScript/main/MediaCheck/check.js") with tag="流媒体查询", img_url="play.tv.system", timeout=120
 
 [Plugin]
-# 保持一套通用广告规则，每个应用只挂一套主插件。其余插件按用途单独启用。
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partY/YouTube.lpx, tag=YouTube 去广告, enabled=true
-https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Plugins/BiliLite.lpx, tag=B站轻量与字幕, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partX/Xiaohongshu.lpx, tag=小红书净化, enabled=true
-https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Plugins/Weibo.lpx, tag=微博时间线, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partZ/Zhihu.lpx, tag=知乎净化, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partX/XianYu.lpx, tag=闲鱼净化, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partK/Coolapk.lpx, tag=酷安净化, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/part1/12306.lpx, tag=12306 去广告, enabled=true
-https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Plugins/Daily.lpx, tag=美团与出行广告, enabled=true
-https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Plugins/Read.lpx, tag=微信读书与邮箱, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partH/HangLvZongHeng.lpx, tag=航旅纵横, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partR/LuckinCoffee.lpx, tag=瑞幸咖啡, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partD/Damai.lpx, tag=大麦, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partZ/ChinaUnicom.lpx, tag=中国联通, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partZ/ChinaMobile.lpx, tag=中国移动, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partC/CaiNiaoGuoGuo.lpx, tag=菜鸟裹裹, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partS/SMZDM.lpx, tag=什么值得买, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partC/CaiYunWeather.lpx, tag=彩云天气, enabled=true
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partB/BaiduNetdisk.lpx, tag=百度网盘, enabled=true
-https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Plugins/Baidu.lpx, tag=百度网页搜索, enabled=true
-https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Plugins/Search.lpx, tag=Safari 快捷搜索, enabled=true
+# 可莉进阶版的基础依赖和工具。置顶的两项应该一起使用。
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=兜底后备策略, enabled=true
 
-# 以下默认关闭。确认需要后逐项启用，避免影响导航、定位或后台同步。
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partG/AutoNavi.lpx, tag=高德地图, enabled=false
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partW/NetEaseCloudMusic.lpx, tag=网易云音乐, enabled=false
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partW/WeiPhone.lpx, tag=威锋, enabled=false
-https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/WeChatMiniAds.plugin, tag=微信小程序, enabled=false
-https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin, policy=全球加速, tag=Sub-Store, enabled=false
-https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin, policy=全球加速, tag=BoxJS, enabled=false
-https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Plugins/iReloc.lpx, tag=iReloc, enabled=false
+# Loon 官方节点与流媒体查询。不要同时开启可莉的节点检测工具。
+https://raw.githubusercontent.com/Loon0x00/LoonScript/main/MediaCheck/MediaCheck.plugin, enabled=true
+# AppleFlow 原作者的 Loon 插件。仅其中的 PROXY 规则走 AppleAI。
+https://raw.githubusercontent.com/Kianuni/AppleFlow/main/modules/AppleFlow.plugin, policy=AppleAI, enabled=true
+
+# 可莉插件中心。各 App 只启用一套主插件，YouTube 不叠加字幕脚本。
+https://kelee.one/Tool/Loon/Lpx/YouTube_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Bilibili_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/RedPaper_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Weibo_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Zhihu_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/FleaMarket_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/CoolApk_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/12306_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Umetrip_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/LuckinCoffee_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Damai_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Cainiao_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/ColorfulClouds_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BaiduNetDisk_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BaiduSearchWebpage_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Tencent_Video_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/MailMaster_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/ZhiLianZhaoPin_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/TXDocs_remove_ads.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/123NetWorkDisk_remove_ads.lpx, enabled=true
+
+# fmz200 单项补充
+https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partM/Meituan-MeituanWaimai.lpx, enabled=true
+https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partZ/ChinaMobile.lpx, enabled=true
+
+# 以下为可选插件。替换节点检测工具前先停用上方的 MediaCheck。
+https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=兜底后备策略, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx, enabled=false
+https://kelee.one/Tool/Loon/Lpx/NeteaseCloudMusic_remove_ads.lpx, enabled=false
+https://kelee.one/Tool/Loon/Lpx/WexinMiniPrograms_Remove_ads.lpx, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Spotify_remove_ads.lpx, enabled=false
+https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/plugin/split/partZ/ChinaUnicom.lpx, enabled=false
 
 [Mitm]
-# 证书由设备单独管理。排除系统服务，不跳过上游证书校验。
-hostname = -testflight.apple.com,-*.apple.com,-*.icloud.com,-*.fcbox.com,-*huami.com,-*amemv.com,-*snssdk.com,-www.google.com
-skip-server-cert-verify = false
+# CA 与密码只在本机管理。排除 AppleFlow 所需的系统接口。
+hostname=-gspe1-ssl.ls.apple.com,-guzzoni.apple.com,-*.guzzoni.apple.com,-siri.apple.com,-*.siri.apple.com,-*.push.apple.com,-apple-relay.apple.com,-*.apple-relay.apple.com,-mask.icloud.com,-mask-api.icloud.com,-mask-h2.icloud.com
+skip-server-cert-verify=false
