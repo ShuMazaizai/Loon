@@ -4,11 +4,11 @@
 # 原始模板 https://github.com/luestr/ProxyResource/blob/b7f70ce6ed207a2225851f0a2827675a3a538fe3/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf
 # 改编 ShuMazaizai / Loon · CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
 # 调整了网络场景和个人选线，增加服务分流、应用下载别名和维护者插件。第三方资源由各作者维护。
-# 导入前备份，节点和 CA 只在本机添加。出站选规则模式。需要原生 IPv6 时见 README。
+# 导入前备份，节点和 CA 只在本机添加。出站选规则模式。默认双栈，IPv6 虚拟网卡随网络自动启用。
 
 [General]
-ip-mode=v4-only
-ipv6-vif=off
+ip-mode=dual
+ipv6-vif=auto
 dns-server=system
 sni-sniffing=true
 disable-stun=true

@@ -18,14 +18,14 @@ https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Loon.lcf
 
 ## 进阶模板与个人调整
 
-底稿为 iKeLee 的中文 [Loon 进阶配置](https://github.com/luestr/ProxyResource/blob/b7f70ce6ed207a2225851f0a2827675a3a538fe3/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf)，文件标注 2025-11-08。保留 21 项通用设置、8 个基础筛选、14 个网络场景、8 个手选组、6 个自动组和 1 个后备组。补充 7 条指定线路筛选和 13 个服务策略组。
+底稿为 iKeLee 的中文 [Loon 进阶配置](https://github.com/luestr/ProxyResource/blob/b7f70ce6ed207a2225851f0a2827675a3a538fe3/Tool/Loon/Lcf/zh-CN/Loon_Advanced_Config_By_iKeLee.lcf)，文件标注 2025-11-08。21 项通用设置中有 2 项改为双栈，其余 19 项沿用模板。保留 8 个基础筛选、14 个网络场景、8 个手选组、6 个自动组和 1 个后备组。补充 7 条指定线路筛选和 13 个服务策略组。
 
 | 项目 | 当前行为 |
 | --- | --- |
 | 默认分流 | 局域网及中国大陆按原版远程规则直连，其他未命中请求进入「兜底后备策略」。不再默认把未知流量送往直连 |
 | 自动选择 | 每个地区每 60 秒测速，切换容差 50 毫秒。后备依次尝试香港、台湾、日本、韩国、新加坡、美国，超时门槛 2000 毫秒 |
 | 网络场景 | 默认 Wi-Fi 和蜂窝使用相应策略。移除了原作者的示例 Wi-Fi 及专用 DNS，连接普通 Wi-Fi 不会自动直连。只有路由器本身提供代理时才需要在本机指定 SSID |
-| 网络栈 | 沿用 IPv4、系统 DNS 和禁用 STUN。通话或实时语音异常时可在本机单独测试 disable-stun=false。主配置没有额外全局阻断 UDP 443 |
+| 网络栈 | 默认使用 IPv4 和 IPv6 双栈，沿用系统 DNS 和禁用 STUN 的设置。通话或实时语音异常时可在本机单独测试 disable-stun=false。主配置没有额外全局阻断 UDP 443 |
 | DNS 拒绝 | LoopbackIP 是拒绝域名时的 DNS 应答方式。没有启用本地回环隧道、IP 反射或 LocalDevVPN |
 | 应用下载 | 沿用[可莉的 App Store CNAME 方法](https://t.me/s/ibilibili/1027)，只给 iosapps.itunes.apple.com 指定金山云别名。速度取决于运营商，若变慢可注释该条 Host |
 | 规则更新 | 进阶版原有 6 个远程分流地址全部保留。其余 9 个默认分流取自可莉 [ShuntRules](https://github.com/luestr/ShuntRules)，LAN 与 CN REGION 固定在最后 |
@@ -33,12 +33,14 @@ https://raw.githubusercontent.com/ShuMazaizai/Loon/loon/Loon.lcf
 
 ### 喜鹊 IPv6 线路
 
-默认设置下无法使用纯 IPv6 反代。需要时在本机配置的 `[General]` 中**替换**原来的两行，重载后再测试。请避免同一个键重复出现。
+主配置已启用双栈。Loon 并发查询 IPv4 和 IPv6 地址，采用先返回的结果，并根据当前网络决定是否在虚拟网卡上启用 IPv6。下列两行已写入 `[General]`，无需重复添加。
 
 ```ini
 ip-mode=dual
 ipv6-vif=auto
 ```
+
+喜鹊纯 IPv6 反代走直连时，当前网络需要能访问 IPv6。走代理时，所选出口也要能访问该地址。从 Loon Build 1007 起，启用的插件若显式设置 `ipv6-vif=off`，会覆盖主配置的自动模式。详见 [Loon 通用配置](https://nsloon.app/docs/General/)。
 
 ### 常用选线
 
